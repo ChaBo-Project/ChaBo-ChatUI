@@ -51,6 +51,8 @@ type MessageUpdateRequestOptions = {
 	webSearch: boolean;
 	tools?: Array<string>;
 	files?: MessageFile[];
+	/** Language picked in the language switcher; omitted when the user made no choice. */
+	language?: string;
 };
 export async function fetchMessageUpdates(
 	conversationId: string,
@@ -69,6 +71,7 @@ export async function fetchMessageUpdates(
 		is_continue: opts.isContinue,
 		web_search: opts.webSearch,
 		tools: opts.tools,
+		language: opts.language,
 	});
 
 	opts.files?.forEach((file) => {

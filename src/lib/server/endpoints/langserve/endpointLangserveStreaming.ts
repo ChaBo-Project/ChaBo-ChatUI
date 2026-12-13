@@ -26,7 +26,7 @@ export function endpointLangserveStreaming(
 	const { url, model, streamingFileUploadUrl, inputKey, fileInputKey, accessToken } =
 		endpointLangserveStreamingParametersSchema.parse(input);
 
-	return async ({ messages, preprompt, continueMessage }) => {
+	return async ({ messages, preprompt, continueMessage, language }) => {
 		const prompt = await buildPrompt({
 			messages,
 			continueMessage,
@@ -45,11 +45,20 @@ export function endpointLangserveStreaming(
 				preprompt,
 				inputKey,
 				fileInputKey,
-				accessToken
+				accessToken,
+				language
 			);
 		} else {
 			// Use the regular text-only streaming endpoint
-			return handleTextOnlyStreaming(url, messages, prompt, preprompt, inputKey, accessToken);
+			return handleTextOnlyStreaming(
+				url,
+				messages,
+				prompt,
+				preprompt,
+				inputKey,
+				accessToken,
+				language
+			);
 		}
 	};
 }
@@ -61,7 +70,8 @@ async function* handleStreamingFileUpload(
 	preprompt: string | undefined,
 	inputKey: string,
 	fileInputKey: string,
-	accessToken: string
+	accessToken: string,
+	language?: string
 ): AsyncGenerator<TextGenerationStreamOutputWithToolsAndWebSources> {
 	// Find the latest user message with files
 	const latestUserMessage = messages
@@ -104,6 +114,7 @@ async function* handleStreamingFileUpload(
 			[fileInputKey]: validFiles,
 			messages: structuredMessages, // Structured conversation history
 			preprompt,
+			...(language && { language }), // answer language picked in the UI
 		},
 	};
 
@@ -139,7 +150,8 @@ async function* handleTextOnlyStreaming(
 	prompt: string,
 	preprompt: string | undefined,
 	inputKey: string,
-	accessToken: string
+	accessToken: string,
+	language?: string
 ): AsyncGenerator<TextGenerationStreamOutputWithToolsAndWebSources> {
 	const headers: Record<string, string> = {
 		"Content-Type": "application/json",
@@ -161,6 +173,7 @@ async function* handleTextOnlyStreaming(
 			[inputKey]: prompt, // Full rendered prompt (for backward compatibility or direct use)
 			messages: structuredMessages, // Structured conversation history
 			preprompt, // System preprompt if any
+			...(language && { language }), // answer language picked in the UI
 		},
 	};
 

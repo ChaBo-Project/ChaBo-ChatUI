@@ -208,6 +208,7 @@ export const load: LayoutServerLoad = async ({ locals, depends }) => {
 					.map((el) => el._id.toString()),
 			disableStream: settings?.disableStream ?? DEFAULT_SETTINGS.disableStream,
 			directPaste: settings?.directPaste ?? DEFAULT_SETTINGS.directPaste,
+			language: settings?.language,
 		},
 		models: models.map((model) => ({
 			id: model.id,

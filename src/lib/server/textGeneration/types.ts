@@ -16,4 +16,6 @@ export interface TextGenerationContext {
 	promptedAt: Date;
 	ip: string;
 	username?: string;
+	/** Answer language the user picked, already checked against PUBLIC_APP_LANGUAGES. */
+	language?: string;
 }

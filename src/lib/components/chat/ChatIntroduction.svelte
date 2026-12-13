@@ -5,8 +5,34 @@
 	import AnnouncementBanner from "../AnnouncementBanner.svelte";
 	import type { Model } from "$lib/types/Model";
 	import JSON5 from "json5";
+	import { useSettingsStore } from "$lib/stores/settings";
+	import { appLanguages, localize } from "$lib/utils/languages";
 
 	export let currentModel: Model;
+
+	const settings = useSettingsStore();
+	const languages = appLanguages();
+
+	// Instance texts in the language picked in the switcher; base texts when it has none.
+	$: description = localize(
+		languages,
+		$settings.language,
+		"description",
+		envPublic.PUBLIC_APP_DESCRIPTION || "Public App Description"
+	);
+	$: instructions = localize(
+		languages,
+		$settings.language,
+		"instructions",
+		currentModel.instructions
+	);
+	$: examplesTitle = localize(languages, $settings.language, "examplesTitle", "Examples", "en");
+	$: promptExamples = localize(
+		languages,
+		$settings.language,
+		"promptExamples",
+		currentModel.promptExamples
+	);
 
 	const announcementBanners = envPublic.PUBLIC_ANNOUNCEMENT_BANNERS
 		? JSON5.parse(envPublic.PUBLIC_ANNOUNCEMENT_BANNERS)
@@ -27,8 +53,8 @@
 					v{envPublic.PUBLIC_VERSION}
 				</div>
 			</div>
-			<p class="text-base text-gray-600 dark:text-gray-400">
-				{envPublic.PUBLIC_APP_DESCRIPTION || "Public App Description"}
+			<p class="text-base text-gray-600 dark:text-gray-400" lang={description.lang} dir="auto">
+				{description.value}
 			</p>
 		</div>
 	</div>
@@ -106,24 +132,30 @@
 		</div>
 	{/if} -->
 
-	{#if currentModel.instructions}
+	{#if instructions.value}
 		<div class="mt-4 lg:col-span-3 lg:mx-auto lg:w-2/3">
-			<div class="rounded-lg border border-app-surface bg-app-surface p-4">
+			<div
+				class="rounded-lg border border-app-surface bg-app-surface p-4"
+				lang={instructions.lang}
+				dir="auto"
+			>
 				<h3 class="mb-2 font-semibold text-gray-800 dark:text-gray-200">
-					{currentModel.instructions.title || "Model Instructions"}
+					{instructions.value.title || "Model Instructions"}
 				</h3>
 				<p class="whitespace-pre-line text-sm text-gray-600 dark:text-gray-300">
-					{currentModel.instructions.content}
+					{instructions.value.content}
 				</p>
 			</div>
 		</div>
 	{/if}
 
-	{#if currentModel.promptExamples}
+	{#if promptExamples.value}
 		<div class="lg:col-span-3 lg:mt-6">
-			<p class="mb-3 text-gray-600 dark:text-gray-300">Examples</p>
-			<div class="grid gap-3 lg:grid-cols-3 lg:gap-5">
-				{#each currentModel.promptExamples as example}
+			<p class="mb-3 text-gray-600 dark:text-gray-300" lang={examplesTitle.lang} dir="auto">
+				{examplesTitle.value}
+			</p>
+			<div class="grid gap-3 lg:grid-cols-3 lg:gap-5" lang={promptExamples.lang} dir="auto">
+				{#each promptExamples.value as example}
 					<button
 						type="button"
 						class="rounded-xl border bg-app-surface p-3 text-gray-600 hover:bg-app-surface/70 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-app-surface/70 max-xl:text-sm xl:p-3.5"
