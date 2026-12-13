@@ -47,6 +47,8 @@ export interface EndpointParameters {
 	toolResults?: ToolResult[];
 	isMultimodal?: boolean;
 	conversationId?: ObjectId;
+	/** Answer language the user picked (ISO 639-1); only the langserve-streaming endpoint sends it. */
+	language?: string;
 }
 
 interface CommonEndpoint {

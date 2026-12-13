@@ -7,7 +7,7 @@ import type { EndpointMessage } from "../endpoints/endpoints";
 type GenerateContext = Omit<TextGenerationContext, "messages"> & { messages: EndpointMessage[] };
 
 export async function* generate(
-	{ model, endpoint, conv, messages, assistant, isContinue, promptedAt }: GenerateContext,
+	{ model, endpoint, conv, messages, assistant, isContinue, promptedAt, language }: GenerateContext,
 	toolResults: ToolResult[],
 	preprompt?: string
 ): AsyncIterable<MessageUpdate> {
@@ -19,6 +19,7 @@ export async function* generate(
 		toolResults,
 		isMultimodal: model.multimodal,
 		conversationId: conv._id,
+		language,
 	})) {
 		// text generation completed
 		if (output.generated_text) {

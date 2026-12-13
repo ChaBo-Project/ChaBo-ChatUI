@@ -36,6 +36,7 @@
 	import { useSettingsStore } from "$lib/stores/settings";
 	import type { ToolFront } from "$lib/types/Tool";
 	import ModelSwitch from "./ModelSwitch.svelte";
+	import LanguageSwitch from "../LanguageSwitch.svelte";
 
 	import { fly } from "svelte/transition";
 	import { cubicInOut } from "svelte/easing";
@@ -252,6 +253,9 @@
 				loginModalOpen = false;
 			}}
 		/>
+	{/if}
+	{#if !shared}
+		<LanguageSwitch classNames="absolute right-4 top-3 z-20" />
 	{/if}
 	<div
 		class="scrollbar-custom h-full overflow-y-auto"

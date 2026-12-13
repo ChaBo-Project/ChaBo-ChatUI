@@ -207,6 +207,7 @@
 					webSearch: !hasAssistant && !activeModel.tools && $webSearchParameters.useSearch,
 					tools: $settings.tools, // preference for tools
 					files: isRetry ? userMessage?.files : base64Files,
+					language: $settings.language || undefined, // answer language picked in the switcher
 				},
 				messageUpdatesAbortController.signal
 			).catch((err) => {

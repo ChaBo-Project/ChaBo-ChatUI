@@ -24,6 +24,9 @@ export interface Settings extends Timestamps {
 	tools?: string[];
 	disableStream: boolean;
 	directPaste: boolean;
+
+	/** Language picked in the language switcher (see PUBLIC_APP_LANGUAGES); unset = no choice. */
+	language?: string;
 }
 
 export type SettingsEditable = Omit<Settings, "ethicsModalAcceptedAt" | "createdAt" | "updatedAt">;
